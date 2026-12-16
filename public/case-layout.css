@@ -202,3 +202,6 @@
 .case-page .case-body .case-journey li { border-top-color: var(--case-accent); }
 .case-page .case-body .case-journey li span { color: var(--case-accent); }
 .case-page .case-body .case-outcome > div:first-child { border-top-color: var(--case-accent); }
+
+/* 标题换行时各行长度接近，避免末行只剩一两个字 */
+.case-page h2 { text-wrap: balance; }
