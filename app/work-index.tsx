@@ -16,7 +16,7 @@ const work = [
     name: "Ora Coffee",
     category: "数据分析",
     title: "让经营数据，回答业务问题",
-    tags: ["观远 BI", "SQL", "指标体系"],
+    tags: ["观远 BI", "SQL", "AI 自动化"],
     color: "#e5c992",
   },
   {

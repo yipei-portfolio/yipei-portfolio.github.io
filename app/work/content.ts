@@ -12,7 +12,7 @@ export type Project = {
   period: string;
   toolkit: string;
   tags: string[];
-  // Scope figures only: all of them also appear in the public resume PDF.
+  // Scope figures only.
   stats: { value: string; label: string }[];
   sections: {
     id: string;
@@ -70,17 +70,17 @@ export const projects: Project[] = [{
   category: "数据分析",
   status: "实习实践",
   headline: "不止看见数字，\n更要看懂经营。",
-  intro: "在皮氏咖啡旗下新品牌 Ora Coffee 做数据分析实习。我在观远 BI 上从 0 到 1 搭建门店经营与产品分析看板，也用 Python 和 Agent 做了一套多门店财务经营分析工具。",
+  intro: "在皮氏咖啡旗下新品牌 Ora Coffee 做数据分析实习。我在观远 BI 上从 0 到 1 搭建经营分析看板，也把 AI 用进取数、报告和检查，让重复的工作自动跑起来。",
   role: "数据分析实习生",
   context: "咖啡零售 · 门店经营与商品表现",
-  deliverable: "经营分析看板 · 财务经营工具 · 指标口径梳理",
+  deliverable: "经营分析看板 · 评价数据自动化 · AI 日周报 · 指标口径梳理",
   period: "2026.07 — 至今",
   toolkit: "SQL · ClickHouse · 观远 BI · Python · Agent",
   tags: ["经营分析", "指标体系", "数据口径", "BI 看板"],
   stats: [
     { value: "20+", label: "家门店纳入分析体系" },
-    { value: "58", label: "项业务指标，整合进财务工具" },
-    { value: "10", label: "类分析维度" },
+    { value: "5", label: "大主题看板（经营、产品、会员、评价、出餐）" },
+    { value: "每日", label: "自动更新评价数据" },
   ],
   sections: [{
     id: "behind-the-numbers",
@@ -93,12 +93,27 @@ export const projects: Project[] = [{
     body: "我在观远 BI 上从 0 到 1 搭建经营与产品分析看板，基于 ClickHouse 用 SQL 和 BI 计算字段完成指标加工、口径校验与页面搭建，覆盖销售趋势、渠道结构、门店和 SKU 分析，支持团队的日常经营监控与复盘。",
     evidence: [3, 2]
   }, {
-    id: "finance-tool",
-    title: "把每月的经营复盘，做成一套工具。",
-    body: "多门店的月度经营数据原本分散在不同表格里。我结合 Agent 与 Python 搭建财务经营分析工具，整合 20 多家门店的月度数据、58 项业务指标和 10 类分析维度，覆盖收入、成本、EBITDA、回本周期等指标；之后重构为离线 HTML 看板，形成从数据更新、指标计算到管理层交付的固定流程。下面只展示结构，不涉及内部经营数据，也不把经营变化归因于个人工作。",
+    id: "review-automation",
+    title: "让评价数据，每天自己更新。",
+    body: "顾客评价分散在不同平台，过去要人工导出、整理、分类。我用 Python 和大模型把这件事串成每日流程，结果直接进入 BI 看板。",
     evidence: [4]
+  }, {
+    id: "daily-weekly-reports",
+    title: "让日报和周报，说同一种口径。",
+    body: "我作为业务方，基于平台的 AI 能力推进经营日报、周报的定时生成与推送。我写任务指令，说明取数范围、指标口径和输出格式，配置预警内容，再逐项核验报告。平台任务由合作方协助修改和创建。",
+    evidence: [5]
+  }, {
+    id: "prep-time-diagnosis",
+    title: "平均时长变长，一定是做得慢吗？",
+    body: "出餐时长记录的是“下单到点击完成”，不一定是真正做好的时间。我把均值和中位数放在一起看，再检查多笔订单是否在同一时刻被集中点掉，把“忘了点、攒着点”和“真的忙不过来”分开。",
+    evidence: [6]
+  }, {
+    id: "ai-precheck",
+    title: "先把标准说清楚，再让 AI 检查。",
+    body: "我参与了门店检查的 AI 预检准备，从打烊场景切入，把检查点位逐条写成可以判断的标准，并配上合格与不合格的样张。项目仍在推进中。",
+    evidence: [7]
   }],
-  learning: "一份有用的分析，不一定从复杂图表开始。先说清“在比较什么、为什么这样比较、还缺什么证据”，往往更能帮助团队形成共识。"
+  learning: "一份有用的分析，不一定从复杂图表开始。先说清“在比较什么、为什么这样比较、还缺什么证据”，往往更能帮助团队形成共识。我也参加公司每两周一次的 AI 共创会，了解不同团队如何沉淀知识库、搭建看板。"
 }, {
   slug: "choir",
   name: "合唱与协作",

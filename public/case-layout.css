@@ -75,11 +75,70 @@
 .case-page .blueprint-modules > div:nth-child(3) i { background: repeating-linear-gradient(0deg, #c9b48f 0 4px, transparent 4px 9px); height: 32px; clip-path: none; opacity: .7; }
 .case-page .blueprint-modules > div:nth-child(4) i { background: radial-gradient(circle at 20% 70%, #8a7458 0 4px, transparent 5px), radial-gradient(circle at 45% 35%, #8a7458 0 4px, transparent 5px), radial-gradient(circle at 70% 55%, #8a7458 0 4px, transparent 5px), radial-gradient(circle at 88% 20%, #8a7458 0 4px, transparent 5px); clip-path: none; height: 40px; opacity: 1; }
 
-.case-page .finance-tool { margin-top: 34px; }
-.case-page .finance-metrics { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; padding: 22px 24px; background: var(--case-panel); border-radius: 4px; }
-.case-page .finance-metrics > span { font: 11px var(--mono); letter-spacing: .08em; color: var(--muted); }
-.case-page .finance-metrics p { display: flex; flex-wrap: wrap; gap: 10px; }
-.case-page .finance-metrics b { padding: 8px 14px; border: 1px solid #00000026; border-radius: 999px; font-weight: 500; font-size: 14px; background: #fffaf2; }
+/* Ora: 03 review automation pipeline */
+.case-page .ora-kicker { display: block; font: 11px/1.5 var(--mono); letter-spacing: .08em; color: var(--case-accent); }
+.case-page .ora-pipeline { margin-top: 34px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr); gap: 28px; align-items: stretch; padding: clamp(22px, 3vw, 34px); background: var(--case-panel); border-radius: 4px; }
+.case-page .ora-pipeline-rail ol { list-style: none; margin: 18px 0 0; padding: 0; }
+.case-page .ora-pipeline-rail li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 13px 0; border-top: 1px solid #00000018; }
+.case-page .ora-pipeline-rail li:last-child { border-bottom: 1px solid #00000018; }
+.case-page .ora-pipeline-rail li > span { font: 12px/1.6 var(--mono); color: var(--case-accent); }
+.case-page .ora-pipeline-rail li > p { font-size: 15px; line-height: 1.65; color: var(--ink); }
+.case-page .ora-pipeline-note { display: flex; flex-direction: column; justify-content: center; padding: 24px 22px; background: #faf7f0; border-left: 2px solid var(--case-accent); border-radius: 2px; }
+.case-page .ora-pipeline-note > p { margin-top: 14px; font-size: 15px; line-height: 1.9; color: var(--ink); }
+
+/* Ora: 04 daily & weekly report alignment */
+.case-page .ora-report-flow { margin-top: 8px; }
+.case-page .ora-judgment-strip { margin-top: 28px; padding: 22px 0; border-top: 1px solid #0000001f; border-bottom: 1px solid #0000001f; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 20px; align-items: baseline; }
+.case-page .ora-judgment-strip > p { font-size: 15px; line-height: 1.9; color: var(--ink); }
+
+/* Ora: 05 interactive prep-time dot plot */
+.case-page .ora-prep-block { margin-top: 34px; }
+.case-page .prep-demo { margin: 0; padding: clamp(20px, 3vw, 32px); background: #faf7f0; border: 1px solid #0000001c; border-radius: 4px; }
+.case-page .prep-demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 28px; padding-bottom: 22px; border-bottom: 1px solid #00000018; }
+.case-page .prep-demo-title > span { display: block; font: 11px/1.5 var(--mono); letter-spacing: .06em; color: var(--case-accent); }
+.case-page .prep-demo-metrics { display: flex; gap: 36px; margin: 16px 0 0; }
+.case-page .prep-demo-metrics > div { min-width: 96px; }
+.case-page .prep-demo-metrics dt { font: 11px/1.4 var(--mono); letter-spacing: .06em; color: var(--muted); }
+.case-page .prep-demo-metrics dd { margin: 6px 0 0; display: flex; align-items: baseline; gap: 6px; color: var(--ink); }
+.case-page .prep-demo-metrics strong { font: 400 clamp(30px, 3.2vw, 40px)/1 var(--serif); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.case-page .prep-demo-metrics dd.is-shifted strong { color: #8c4b32; }
+.case-page .prep-demo-metrics dd span { font-size: 12px; color: var(--muted); }
+.case-page .prep-demo-switch { display: inline-flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid #00000024; border-radius: 999px; background: var(--case-tint); color: var(--ink); font-size: 13px; line-height: 1.4; text-align: left; transition: background-color .2s, border-color .2s; }
+.case-page .prep-demo-switch:hover { background: var(--case-panel); }
+.case-page .prep-demo-switch.is-on { border-color: #8c4b32; background: #f2e5dc; }
+.case-page .prep-demo-switch:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.case-page .prep-switch-track { position: relative; flex: 0 0 36px; width: 36px; height: 20px; border-radius: 999px; background: #c9bfa9; transition: background-color .2s; }
+.case-page .prep-demo-switch.is-on .prep-switch-track { background: #8c4b32; }
+.case-page .prep-switch-thumb { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #faf7f0; transition: transform .2s; }
+.case-page .prep-demo-switch.is-on .prep-switch-thumb { transform: translateX(16px); }
+.case-page .prep-demo-chart { margin-top: 20px; }
+.case-page .prep-demo-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.case-page .prep-grid-line { stroke: #00000012; stroke-width: 1; }
+.case-page .prep-axis-line { stroke: #00000038; stroke-width: 1; }
+.case-page .prep-axis-label { font: 10px var(--mono); fill: var(--muted); }
+.case-page .prep-marker line { stroke-width: 1.5; transition: x1 .32s ease, x2 .32s ease; }
+.case-page .prep-marker text { font: 11px var(--sans); transition: x .32s ease; }
+.case-page .prep-marker-median line { stroke: var(--ink); }
+.case-page .prep-marker-median text { fill: var(--ink); }
+.case-page .prep-marker-mean line { stroke: #8c4b32; stroke-dasharray: 4 3; }
+.case-page .prep-marker-mean text { fill: #8c4b32; }
+.case-page .prep-outlier-note { font: 11px var(--sans); fill: #8c4b32; }
+.case-page .prep-dot { fill: #7c694f; transition: cx .36s ease, cy .36s ease, fill .2s ease; }
+.case-page .prep-dot-delayed { fill: #8c4b32; }
+.case-page .prep-demo-caption { margin-top: 14px; padding-top: 12px; border-top: 1px solid #00000014; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.case-page .ora-prep-judgment { margin-top: 22px; padding: 20px 24px; background: var(--case-panel); border-radius: 4px; }
+.case-page .ora-prep-judgment > p { margin-top: 10px; font-size: 15px; line-height: 1.85; color: var(--ink); }
+
+/* Ora: 06 AI precheck specification rubric */
+.case-page .ora-rubric { margin-top: 34px; border: 1px solid #0000001f; border-top: 2px solid var(--ink); border-radius: 4px; background: #faf7f0; overflow: hidden; }
+.case-page .ora-rubric-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 22px; border-bottom: 1px solid #00000018; font: 11px/1.5 var(--mono); letter-spacing: .06em; color: var(--muted); }
+.case-page .ora-rubric-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.case-page .ora-rubric-grid li { padding: 22px; border-bottom: 1px solid #00000018; }
+.case-page .ora-rubric-grid li:nth-child(odd) { border-right: 1px solid #00000018; }
+.case-page .ora-rubric-grid li > span { display: block; font: 11px/1.4 var(--mono); color: var(--case-accent); }
+.case-page .ora-rubric-grid li > p { margin-top: 10px; font-size: 15px; line-height: 1.7; color: var(--ink); }
+.case-page .ora-rubric-foot { padding: 20px 22px; background: var(--case-panel); }
+.case-page .ora-rubric-foot > p { margin-top: 10px; font-size: 15px; line-height: 1.85; color: var(--ink); }
 
 @media (max-width: 1100px) {
   .case-page .case-grid { grid-template-columns: 1fr; gap: 0; }
@@ -96,6 +155,7 @@
   .case-page .case-stats > div + div { padding-left: 0; border-left: 0; }
   .case-page .case-stats > div:nth-child(even) { padding-left: 16px; border-left: 1px solid #0000001f; }
   .case-page .case-stats > div:nth-child(n + 3) { border-top: 1px solid #0000001f; }
+  .case-page .case-stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .case-page .phone-row { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: 20px; }
   .case-page .phone-shot { flex: 0 0 62%; scroll-snap-align: center; }
   .case-page .phone-row .phone-shot:nth-child(2) { transform: none; }
@@ -105,6 +165,28 @@
   .case-page .role-matrix th, .case-page .role-matrix td { padding-right: 10px; font-size: 13px; }
   .case-page .blueprint-flow, .case-page .blueprint-modules { grid-template-columns: 1fr 1fr; }
   .case-page .blueprint-flow li:nth-child(2)::after { display: none; }
+  .case-page .ora-pipeline { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+  .case-page .ora-pipeline-note { padding: 18px; }
+  .case-page .ora-report-flow .case-journey li:nth-child(2)::after { display: none; }
+  .case-page .ora-judgment-strip { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
+  .case-page .prep-demo { padding: 18px; }
+  .case-page .prep-demo-head { align-items: flex-start; }
+  .case-page .prep-demo-metrics { gap: 24px; }
+  .case-page .prep-demo-switch { width: 100%; justify-content: flex-start; }
+  .case-page .ora-prep-judgment { padding: 18px; }
+  .case-page .ora-rubric-head { padding: 12px 18px; }
+  .case-page .ora-rubric-grid { grid-template-columns: 1fr; }
+  .case-page .ora-rubric-grid li { padding: 18px; }
+  .case-page .ora-rubric-grid li:nth-child(odd) { border-right: 0; }
+  .case-page .ora-rubric-foot { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-page .prep-demo-switch,
+  .case-page .prep-switch-track,
+  .case-page .prep-switch-thumb,
+  .case-page .prep-marker line,
+  .case-page .prep-marker text,
+  .case-page .prep-dot { transition: none; }
 }
 
 /* The explorer was tuned for ChorusGO green; follow each project's palette instead. */

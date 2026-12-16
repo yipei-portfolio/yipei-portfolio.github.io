@@ -116,11 +116,6 @@
 .case-page .site-header nav a:hover:after {
   right: 0;
 }
-.case-page .nav-resume {
-  font: 11px var(--mono);
-  border-bottom: 1px solid var(--line);
-  padding: 10px 0;
-}
 .case-page .text-link {
   display: inline-flex;
   align-items: center;
@@ -524,9 +519,6 @@
   .case-page .site-header nav {
     gap: 22px;
     font-size: 12px;
-  }
-  .case-page .nav-resume {
-    display: none;
   }
   .case-page .mini-device {
     width: clamp(120px,38vw,190px);

@@ -1,4 +1,5 @@
 import { Explorer, type Exploration } from "./explorer";
+import { PrepTimeDemo } from "./prep-time-demo";
 
 const practice: Exploration[] = [
   {
@@ -93,16 +94,89 @@ function DashboardBlueprint() {
   );
 }
 
-function FinanceTool() {
+function ReviewAutomation() {
+  const steps = [
+    "网页自动化采集",
+    "清洗去重",
+    "大模型按标签规则打标",
+    "写入 BI",
+    "回读核对行数",
+  ];
   return (
-    <div className="finance-tool">
-      <div className="finance-metrics">
-        <span>核心指标</span>
-        <p>{["收入", "成本", "EBITDA", "回本周期"].map((metric) => <b key={metric}>{metric}</b>)}</p>
+    <div className="ora-pipeline">
+      <div className="ora-pipeline-rail">
+        <span className="ora-kicker">每日流程 · 五步闭环</span>
+        <ol aria-label="评价数据每日自动化流程">
+          {steps.map((step, index) => (
+            <li key={step}>
+              <span>0{index + 1}</span>
+              <p>{step}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-      <ol className="case-journey finance-steps" aria-label="财务经营工具的交付流程">
-        {["月度数据更新", "指标统一计算", "离线 HTML 看板", "管理层交付"].map((label, index) => <li key={label}><span>0{index + 1}</span>{label}</li>)}
+      <aside className="ora-pipeline-note" aria-label="评价流程关键判断">
+        <span className="ora-kicker">关键判断</span>
+        <p>少量拿不准的评价，不该让整批失败。流程会先放行、标成“待人工确认”，再提醒人来处理。</p>
+      </aside>
+    </div>
+  );
+}
+
+function DailyWeeklyReports() {
+  const steps = ["定义口径", "编写指令", "定时生成与推送", "核验与反馈"];
+  return (
+    <div className="ora-report-flow">
+      <ol className="case-journey" aria-label="经营日报与周报流程">
+        {steps.map((label, index) => (
+          <li key={label}><span>0{index + 1}</span>{label}</li>
+        ))}
       </ol>
+      <div className="ora-judgment-strip">
+        <span className="ora-kicker">关键判断</span>
+        <p>同一个指标在两份报告里对不上时，先查定义，再谈涨跌。例如退款是否被重复扣减，就会让两份报告得出不同的结论。</p>
+      </div>
+    </div>
+  );
+}
+
+function PrepTimeDiagnosis() {
+  return (
+    <div className="ora-prep-block">
+      <PrepTimeDemo />
+      <div className="ora-prep-judgment">
+        <span className="ora-kicker">关键判断</span>
+        <p>问题类型不同，动作也不同。操作习惯靠执行规范，产能不足才需要调整排班。</p>
+      </div>
+    </div>
+  );
+}
+
+function AiPrecheck() {
+  const steps = [
+    "拆解检查点位",
+    "写清判断标准",
+    "整理正反样张",
+    "AI 预检，异常由人复核",
+  ];
+  return (
+    <div className="ora-rubric">
+      <div className="ora-rubric-head">
+        <span>打烊场景 · 预检准备</span>
+        <span>推进中</span>
+      </div>
+      <ol className="ora-rubric-grid" aria-label="门店检查 AI 预检准备流程">
+        {steps.map((step, index) => (
+          <li key={step}>
+            <span>0{index + 1}</span>
+            <p>{step}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="ora-rubric-foot">
+        <span className="ora-kicker">关键判断</span>
+        <p>AI 能不能判对，先取决于人有没有把“合格”说清楚。</p>
+      </div>
     </div>
   );
 }
@@ -129,7 +203,10 @@ export function CaseEvidence({ slug, stage }: { slug: string; stage: number }) {
     if (stage === 1) return <div className="case-principle"><span>分析交付的三个问题</span><p>在比较什么？<br />为什么这样比较？<br /><em>还缺什么证据？</em></p></div>;
     if (stage === 2) return <Explorer id="analysis" items={analysis} note="分析方法示意 · 不含内部经营数据或量化业绩" />;
     if (stage === 3) return <DashboardBlueprint />;
-    return <FinanceTool />;
+    if (stage === 4) return <ReviewAutomation />;
+    if (stage === 5) return <DailyWeeklyReports />;
+    if (stage === 6) return <PrepTimeDiagnosis />;
+    return <AiPrecheck />;
   }
   if (stage === 0) return <figure className="story-photo"><img src="/media/choir-live.webp" alt="合唱团与指挥在舞台上演出" width="2200" height="1650" loading="lazy" /><figcaption>舞台上的表达，来自舞台下的倾听与配合。</figcaption></figure>;
   if (stage === 1) return <Mapping rows={[["团长的视角", "关注安排、沟通和团队整体节奏。"], ["助理指挥的视角", "关注声部需要、现场倾听与配合。"]]} />;

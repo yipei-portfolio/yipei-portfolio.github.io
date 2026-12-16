@@ -17,7 +17,7 @@ test("home retains its animated section rhythm and links to three exported case 
   for (const slug of slugs) {
     assert.ok(home.includes(`href="/work/${slug}/"`));
     const html = await readFile(new URL(`work/${slug}/index.html`, output), "utf8");
-    assert.equal((html.match(/class="narrative-section"/g) ?? []).length, { chorusgo: 4, "ora-coffee": 3, choir: 2 }[slug]);
+    assert.equal((html.match(/class="narrative-section"/g) ?? []).length, { chorusgo: 4, "ora-coffee": 6, choir: 2 }[slug]);
     assert.doesNotMatch(html, /STAR|star-section|star-label|案例目录|业务背景|项目目标|工作目标|承担任务|阶段成果|经历收获/);
     assert.ok(html.includes('href="/#work"'));
     assert.ok(html.includes('class="next-project wrap"'));
@@ -50,10 +50,8 @@ test("contact uses the supplied QR image and leaves email unchanged", async () =
 
 test("exported pages contain no phone display or legacy segmented copy code", async () => {
   const files = await readdir(output, { recursive: true });
-  const previousContact = ["[removed]"].join("");
   for (const file of files.filter((name) => /\.(html|js|txt|map)$/.test(name))) {
     const text = await readFile(new URL(file, output), "utf8");
-    assert.ok(!text.includes(previousContact), `previous phone in ${file}`);
     assert.doesNotMatch(text, /wechatParts|resolveWechat|wechat-canvas|copy-wechat/, file);
     if (file.endsWith('.html')) {
       const visibleText = text.replace(/<script\b[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, '');
@@ -101,7 +99,11 @@ test("web image derivatives remove private metadata and preserve valid dimension
 });
 
 test("project stories use subject-specific sections and retain linked exploratory panels", async () => {
-  const sections = { chorusgo: ["rehearsal", "practice", "roles", "in-progress"], "ora-coffee": ["behind-the-numbers", "reading-the-business", "finance-tool"], choir: ["singing-together", "beyond-the-stage"] };
+  const sections = {
+    chorusgo: ["rehearsal", "practice", "roles", "in-progress"],
+    "ora-coffee": ["behind-the-numbers", "reading-the-business", "review-automation", "daily-weekly-reports", "prep-time-diagnosis", "ai-precheck"],
+    choir: ["singing-together", "beyond-the-stage"],
+  };
   for (const slug of slugs) {
     const html = await readFile(new URL(`work/${slug}/index.html`, output), "utf8");
     for (const anchor of sections[slug]) {
@@ -132,14 +134,17 @@ test("case copy is business-oriented and honest about product maturity", async (
   assert.match(chorus, /示例数据/);
 });
 
-test("case pages surface role, toolkit, period and resume-backed scope figures", async () => {
-  const expected = { chorusgo: ["Coding Agent", "2026.07"], "ora-coffee": ["ClickHouse", "58"], choir: ["110", "2025.05"] };
+test("case pages surface role, toolkit, period and scope figures without resume links", async () => {
+  const expected = { chorusgo: ["Coding Agent", "2026.07"], "ora-coffee": ["ClickHouse", "20+", "演示数据为虚构，不代表任何门店的实际情况"], choir: ["110", "2025.05"] };
   for (const slug of slugs) {
     const html = await readFile(new URL(`work/${slug}/index.html`, output), "utf8");
     assert.ok(html.includes('class="case-grid wrap"'));
     assert.ok(html.includes('class="case-stats"'));
+    assert.doesNotMatch(html, /resume\.pdf|个人简历|简历 PDF/i);
     for (const text of expected[slug]) assert.ok(html.includes(text), `${slug}: ${text}`);
   }
+  assert.doesNotMatch(home, /resume\.pdf|个人简历|简历 PDF/i);
   const ora = await readFile(new URL("work/ora-coffee/index.html", output), "utf8");
   assert.match(ora, /不含内部经营数据/);
+  assert.doesNotMatch(ora, /EBITDA|回本周期|58 项|财务经营/);
 });

@@ -11,7 +11,6 @@ export function Header({ detail = false }: { detail?: boolean }) {
           <a href={detail ? "/#about" : "#about"}>关于</a>
           <a href="#contact">联系 <span aria-hidden="true">↗</span></a>
         </nav>
-        <a className="nav-resume" href="/resume.pdf" download>简历 PDF <span aria-hidden="true">↓</span></a>
       </header>
     </>
   );
@@ -41,9 +40,6 @@ export function Contact() {
           <WechatContact />
           <a className="contact-item" href="mailto:l1634123654@163.com">
             <span>EMAIL</span><strong>l1634123654@163.com</strong><b>发送邮件 ↗</b>
-          </a>
-          <a className="contact-item" href="/resume.pdf" download>
-            <span>RESUME</span><strong>个人简历 PDF</strong><b>下载文件 ↓</b>
           </a>
         </div>
         <footer>

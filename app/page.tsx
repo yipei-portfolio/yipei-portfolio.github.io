@@ -113,9 +113,6 @@ export default function Home() {
               <a className="contact-item" href="mailto:l1634123654@163.com">
                 <span>EMAIL</span><strong>l1634123654@163.com</strong><b>发送邮件 ↗</b>
               </a>
-              <a className="contact-item" href="/resume.pdf" download>
-                <span>RESUME</span><strong>个人简历 PDF</strong><b>下载文件 ↓</b>
-              </a>
             </div>
           </div>
           <footer>
