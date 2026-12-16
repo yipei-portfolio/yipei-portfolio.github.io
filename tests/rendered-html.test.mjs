@@ -1,10 +1,17 @@
 import assert from "node:assert/strict";
 import { access, readFile, readdir } from "node:fs/promises";
+import { createRequire } from "node:module";
 import test from "node:test";
+import vm from "node:vm";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import ts from "typescript";
 
 const output = new URL("../out/", import.meta.url);
 const home = await readFile(new URL("index.html", output), "utf8");
 const slugs = ["chorusgo", "ora-coffee", "choir"];
+const phonePattern =
+  /(?<![0-9A-Za-z_.])(?:\+?86[\s-]?)?1[3-9]\d(?:([-\s])\d{4}\1\d{4}|\d{8})(?![0-9A-Za-z_])/;
 
 test("home retains its animated section rhythm and links to three exported case studies", async () => {
   assert.ok(home.indexOf('id="about"') < home.indexOf('id="work"'));
@@ -48,15 +55,17 @@ test("contact uses the supplied QR image and leaves email unchanged", async () =
   assert.deepEqual(await readFile(new URL("wechat-qr.jpg", output)), await readFile(new URL("../public/wechat-qr.jpg", import.meta.url)));
 });
 
-test("exported pages contain no phone display or legacy segmented copy code", async () => {
+test("exported pages contain no phone display, legacy copy code, or resume.pdf artifact", async () => {
   const files = await readdir(output, { recursive: true });
+  assert.equal(
+    files.some((name) => /(?:^|[\\/])resume\.pdf$/i.test(name)),
+    false,
+    "exported output must not include resume.pdf",
+  );
   for (const file of files.filter((name) => /\.(html|js|txt|map)$/.test(name))) {
     const text = await readFile(new URL(file, output), "utf8");
     assert.doesNotMatch(text, /wechatParts|resolveWechat|wechat-canvas|copy-wechat/, file);
-    if (file.endsWith('.html')) {
-      const visibleText = text.replace(/<script\b[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, '');
-      assert.doesNotMatch(visibleText, /(?<!\d)1[3-9]\d{9}(?!\d)/, `phone-like text in ${file}`);
-    }
+    assert.doesNotMatch(text, phonePattern, `phone-like text in ${file}`);
   }
 });
 
@@ -147,4 +156,45 @@ test("case pages surface role, toolkit, period and scope figures without resume 
   const ora = await readFile(new URL("work/ora-coffee/index.html", output), "utf8");
   assert.match(ora, /不含内部经营数据/);
   assert.doesNotMatch(ora, /EBITDA|回本周期|58 项|财务经营/);
+});
+
+test("Ora 05 prep-time demo reports exact mean and median in both switch states", async () => {
+  const ora = await readFile(new URL("work/ora-coffee/index.html", output), "utf8");
+  assert.match(ora, /aria-checked="false"/);
+  assert.match(ora, /当前均值 3\.9 分钟，中位数 3\.9 分钟/);
+
+  const demoPath = new URL("../app/work/prep-time-demo.tsx", import.meta.url);
+  const source = await readFile(demoPath, "utf8");
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      jsx: ts.JsxEmit.ReactJSX,
+      target: ts.ScriptTarget.ES2022,
+    },
+  });
+  const mod = { exports: {} };
+  const requireFromDemo = createRequire(demoPath);
+  vm.runInNewContext(outputText, {
+    exports: mod.exports,
+    module: mod,
+    require: requireFromDemo,
+  });
+  const { PrepTimeDemo } = mod.exports;
+
+  const offHtml = renderToStaticMarkup(React.createElement(PrepTimeDemo));
+  assert.match(offHtml, /aria-checked="false"/);
+  assert.match(offHtml, /<dt>均值<\/dt><dd class=""><strong>3\.9<\/strong><span>分钟<\/span><\/dd>/);
+  assert.match(offHtml, /<dt>中位数<\/dt><dd><strong>3\.9<\/strong><span>分钟<\/span><\/dd>/);
+  assert.match(offHtml, /当前均值 3\.9 分钟，中位数 3\.9 分钟/);
+  assert.doesNotMatch(offHtml, /prep-outlier-note|prep-mobile-tag-outlier/);
+
+  const onHtml = renderToStaticMarkup(
+    React.createElement(PrepTimeDemo, { initialIncludeDelayed: true }),
+  );
+  assert.match(onHtml, /aria-checked="true"/);
+  assert.match(onHtml, /<dt>均值<\/dt><dd class="is-shifted"><strong>5\.6<\/strong><span>分钟<\/span><\/dd>/);
+  assert.match(onHtml, /<dt>中位数<\/dt><dd><strong>4\.0<\/strong><span>分钟<\/span><\/dd>/);
+  assert.match(onHtml, /当前均值 5\.6 分钟，中位数 4\.0 分钟/);
+  assert.match(onHtml, /class="prep-outlier-note">2 笔延迟点击<\/text>/);
+  assert.match(onHtml, /class="prep-mobile-tag prep-mobile-tag-outlier"><i><\/i>2 笔延迟点击<\/span>/);
 });

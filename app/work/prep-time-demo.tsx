@@ -35,6 +35,8 @@ const ORDERS: DemoOrder[] = [
 
 const MAX_MINUTES = 24;
 const TICKS = [0, 4, 8, 12, 16, 20, 24];
+const MOBILE_TICKS = [0, 8, 16, 24];
+const VIEWBOX_WIDTH = 520;
 const PLOT_LEFT = 28;
 const PLOT_RIGHT = 492;
 const PLOT_WIDTH = PLOT_RIGHT - PLOT_LEFT;
@@ -58,8 +60,12 @@ function xFor(minutes: number): number {
   return PLOT_LEFT + (minutes / MAX_MINUTES) * PLOT_WIDTH;
 }
 
-export function PrepTimeDemo() {
-  const [includeDelayed, setIncludeDelayed] = useState(false);
+export function PrepTimeDemo({
+  initialIncludeDelayed = false,
+}: {
+  initialIncludeDelayed?: boolean;
+} = {}) {
+  const [includeDelayed, setIncludeDelayed] = useState(initialIncludeDelayed);
   const labelId = useId();
   const captionId = useId();
 
@@ -111,6 +117,23 @@ export function PrepTimeDemo() {
       </div>
 
       <div className="prep-demo-chart">
+        <div className="prep-mobile-annotations" aria-hidden="true">
+          <span className="prep-mobile-tag prep-mobile-tag-median">
+            <i />
+            中位数 {medianText}
+          </span>
+          <span className="prep-mobile-tag prep-mobile-tag-mean">
+            <i />
+            均值 {meanText}
+          </span>
+          {includeDelayed && (
+            <span className="prep-mobile-tag prep-mobile-tag-outlier">
+              <i />
+              2 笔延迟点击
+            </span>
+          )}
+        </div>
+
         <svg
           viewBox="0 0 520 156"
           role="img"
@@ -119,8 +142,9 @@ export function PrepTimeDemo() {
           {/* Baseline & vertical grid ticks */}
           {TICKS.map((tick) => {
             const x = xFor(tick);
+            const isMobileMajor = MOBILE_TICKS.includes(tick);
             return (
-              <g key={tick}>
+              <g key={tick} className={isMobileMajor ? undefined : "prep-tick-minor"}>
                 <line
                   x1={x}
                   y1={40}
@@ -187,6 +211,18 @@ export function PrepTimeDemo() {
             );
           })}
         </svg>
+
+        <div className="prep-mobile-axis" aria-hidden="true">
+          {MOBILE_TICKS.map((tick) => (
+            <span
+              key={tick}
+              className="prep-mobile-tick"
+              style={{ left: `${(xFor(tick) / VIEWBOX_WIDTH) * 100}%` }}
+            >
+              {tick}m
+            </span>
+          ))}
+        </div>
       </div>
 
       <figcaption id={captionId} className="prep-demo-caption">

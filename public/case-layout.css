@@ -112,6 +112,8 @@
 .case-page .prep-switch-thumb { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #faf7f0; transition: transform .2s; }
 .case-page .prep-demo-switch.is-on .prep-switch-thumb { transform: translateX(16px); }
 .case-page .prep-demo-chart { margin-top: 20px; }
+.case-page .prep-mobile-annotations,
+.case-page .prep-mobile-axis { display: none; }
 .case-page .prep-demo-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .case-page .prep-grid-line { stroke: #00000012; stroke-width: 1; }
 .case-page .prep-axis-line { stroke: #00000038; stroke-width: 1; }
@@ -155,7 +157,7 @@
   .case-page .case-stats > div + div { padding-left: 0; border-left: 0; }
   .case-page .case-stats > div:nth-child(even) { padding-left: 16px; border-left: 1px solid #0000001f; }
   .case-page .case-stats > div:nth-child(n + 3) { border-top: 1px solid #0000001f; }
-  .case-page .case-stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .case-page .case-ora-coffee .case-stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .case-page .phone-row { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: 20px; }
   .case-page .phone-shot { flex: 0 0 62%; scroll-snap-align: center; }
   .case-page .phone-row .phone-shot:nth-child(2) { transform: none; }
@@ -173,6 +175,25 @@
   .case-page .prep-demo-head { align-items: flex-start; }
   .case-page .prep-demo-metrics { gap: 24px; }
   .case-page .prep-demo-switch { width: 100%; justify-content: flex-start; }
+  .case-page .prep-demo-chart { margin-top: 16px; }
+  .case-page .prep-mobile-annotations { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 10px; font: 12px/1.4 var(--sans); }
+  .case-page .prep-mobile-tag { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .case-page .prep-mobile-tag i { display: inline-block; flex: 0 0 auto; }
+  .case-page .prep-mobile-tag-median { color: var(--ink); }
+  .case-page .prep-mobile-tag-median i { width: 14px; height: 0; border-top: 2px solid var(--ink); }
+  .case-page .prep-mobile-tag-mean { color: #8c4b32; }
+  .case-page .prep-mobile-tag-mean i { width: 14px; height: 0; border-top: 2px dashed #8c4b32; }
+  .case-page .prep-mobile-tag-outlier { color: #8c4b32; }
+  .case-page .prep-mobile-tag-outlier i { width: 8px; height: 8px; border-radius: 50%; background: #8c4b32; }
+  .case-page .prep-demo-chart svg { margin: -3.5% 0 -5%; }
+  .case-page .prep-tick-minor,
+  .case-page .prep-axis-label,
+  .case-page .prep-marker text,
+  .case-page .prep-outlier-note { display: none; }
+  .case-page .prep-marker line { stroke-width: 2; }
+  .case-page .prep-axis-line { stroke-width: 1.5; }
+  .case-page .prep-mobile-axis { display: block; position: relative; height: 18px; margin-top: 4px; }
+  .case-page .prep-mobile-tick { position: absolute; top: 0; transform: translateX(-50%); font: 12px/1.4 var(--mono); color: var(--muted); white-space: nowrap; }
   .case-page .ora-prep-judgment { padding: 18px; }
   .case-page .ora-rubric-head { padding: 12px 18px; }
   .case-page .ora-rubric-grid { grid-template-columns: 1fr; }
@@ -205,3 +226,12 @@
 
 /* 标题换行时各行长度接近，避免末行只剩一两个字 */
 .case-page h2 { text-wrap: balance; }
+.case-page .case-ora-coffee h1,
+.case-page .case-ora-coffee h3,
+.case-page .case-ora-coffee .case-facts dd,
+.case-page .case-ora-coffee .case-stats dd,
+.case-page .case-ora-coffee .explorer-steps dd,
+.case-page .case-ora-coffee .ora-judgment-strip > p,
+.case-page .case-ora-coffee .ora-prep-judgment > p,
+.case-page .case-ora-coffee .ora-rubric-foot > p,
+.case-page .case-ora-coffee .ora-pipeline-note > p { text-wrap: balance; }
